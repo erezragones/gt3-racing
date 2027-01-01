@@ -5,54 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>GT3 Racing</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/main-CByRCyQF.js"></script>
+  <script type="module" crossorigin src="./assets/main-Ce9tdNi-.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="stylesheet" crossorigin href="./assets/main--nzW63Hu.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-CJFjuEz8.css">
 </head>
 <body>
   <canvas id="view"></canvas>
 
   <div id="hud" dir="ltr">
-    <div id="times" class="panel">
+    <div id="times">
       <div class="big" id="lap">0:00.000</div>
       <div class="row"><span>LAST</span><b id="last"></b></div>
       <div class="row"><span>BEST</span><b id="best"></b></div>
       <div class="row sectors"><b id="s1"></b><b id="s2"></b><b id="s3"></b></div>
     </div>
     <canvas id="map" width="200" height="120"></canvas>
-    <div id="tyres" class="panel">
+    <div id="tyres">
       <div class="grid"><i id="ty0"></i><i id="ty1"></i><i id="ty2"></i><i id="ty3"></i></div>
-      <div class="row"><span>FUEL L</span><b id="fuel"></b></div>
+      <div class="row"><span>FUEL</span><b id="fuel"></b></div>
     </div>
-    <div id="dash" class="panel">
-      <div id="rpmtrack" class="rpmtrack"><div id="rpmbar" class="rpmbar"></div></div>
-      <div class="main">
-        <div><div id="gear" class="gear">1</div><small id="mode">AT</small></div>
-        <div><div id="speed" class="speed">0</div><small>KM/H</small></div>
-        <div class="lights"><span id="abs">ABS</span><span id="tc">TC</span><span id="pad" hidden>🎮</span><small><span id="rpm"></span> RPM</small></div>
-      </div>
+    <div id="dash" class="gauge " dir="ltr">
+      <i class="ring"></i>
+      <div class="readout"><b id="speed" class="speed">0</b><small>KM/H</small><div class="gearline"><b id="gear" class="gear">1</b><small id="mode">AT</small></div></div>
+      <div class="aids"><span id="abs">ABS</span><span id="tc">TC</span><span id="pad" hidden>PAD</span></div>
     </div>
   </div>
 
   <div id="touch" dir="ltr" hidden>
-    <button data-touch="left" class="steer l">◀</button><button data-touch="right" class="steer r">▶</button>
-    <button data-touch="brake" class="pedal brake">בלם</button><button data-touch="gas" class="pedal gas">גז</button>
-    <button data-touch="down" class="shift d">−</button><button data-touch="up" class="shift u">+</button>
-    <div class="top"><button data-touch="pause">☰</button><button data-touch="camera">מצלמה</button><button data-touch="reset">איפוס</button></div>
+    <button data-touch="left" class="steer l" aria-label="שמאלה"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button data-touch="right" class="steer r" aria-label="ימינה"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button data-touch="brake" class="pedal brake"><i></i><span>BRAKE</span></button>
+    <button data-touch="gas" class="pedal gas"><i></i><span>GAS</span></button>
+    <button data-touch="down" class="shift d" aria-label="הורד הילוך"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button data-touch="up" class="shift u" aria-label="העלה הילוך"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+    <div class="top">
+      <button data-touch="pause" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button data-touch="camera" aria-label="מצלמה"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <button data-touch="reset" aria-label="חזרה למסלול"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 3v4h4"/></svg></button>
+    </div>
   </div>
 
   <div id="debug" hidden></div>
 
-  <div id="positions" class="panel" hidden></div>
+  <div id="positions" hidden></div>
   <div id="lights" hidden></div>
-  <div id="dash2" class="panel dash2" dir="ltr" hidden>
-    <div id="rpmtrack2" class="rpmtrack"><div id="rpmbar2" class="rpmbar"></div></div>
-    <div class="main">
-      <div><div id="gear2" class="gear">1</div><small id="mode2">AT</small></div>
-      <div><div id="speed2" class="speed">0</div><small>KM/H</small></div>
-      <div class="lights"><span id="abs2">ABS</span><span id="tc2">TC</span><small><span id="rpm2"></span> RPM</small></div>
+  <div id="dash2" class="gauge dash2" dir="ltr" hidden>
+      <i class="ring"></i>
+      <div class="readout"><b id="speed2" class="speed">0</b><small>KM/H</small><div class="gearline"><b id="gear2" class="gear">1</b><small id="mode2">AT</small></div></div>
+      <div class="aids"><span id="abs2">ABS</span><span id="tc2">TC</span></div>
     </div>
-  </div>
 
   <div id="results" class="overlay" hidden>
     <div class="card"><h2>תוצאות</h2><div id="results-list"></div>
@@ -60,19 +61,35 @@
     </div>
   </div>
 
-  <div id="menu" class="overlay">
-    <div class="card">
-      <h1>GT3</h1>
-      <label>מצב משחק<select id="set-mode"><option value="race">מרוץ מול המחשב</option><option value="time">מדידת זמנים (עם רוח רפאים)</option><option value="split">מסך מפוצל, שני שחקנים</option><option value="online">אונליין (חדר עם קוד, עד 16)</option></select></label>
-      <label>מסלול<select id="set-track"></select></label>
-      <label><span><i id="swatch"></i>מכונית</span><select id="set-car"></select></label>
-      <p class="sub" id="car-info"></p>
+  <div id="menu">
+    <button id="back" class="back" hidden>→ חזרה</button>
+
+    <section data-screen="home" class="screen">
+      <h1 class="logo">GT3<small>RACING</small></h1>
+      <button class="big-button play" data-go="mode">PLAY</button>
+      <button class="big-button" data-go="cars">מכוניות</button>
+      <button class="big-button" data-go="settings">SETTINGS</button>
+      <p class="credit">נתוני מסלולים © תורמי OpenStreetMap (ODbL)</p>
+    </section>
+
+    <section data-screen="mode" class="screen" hidden>
+      <h2>איך משחקים?</h2>
+      <button class="tile" data-pick="race"><b>נגד המחשב</b><span>מרוץ מול יריבי AI</span></button>
+      <button class="tile" data-pick="online"><b>עם חברים</b><span>אונליין, חדר עם קוד, עד 16</span></button>
+      <button class="tile" data-pick="time"><b>לבד</b><span>מדידת זמנים עם רוח רפאים</span></button>
+      <button class="tile" data-pick="split"><b>מסך מפוצל</b><span>שני שחקנים על אותו מחשב</span></button>
+    </section>
+
+    <section data-screen="setup" class="screen panel-screen" hidden>
+      <h2 id="setup-title"></h2>
+      <select id="set-mode" hidden><option value="race">race</option><option value="time">time</option><option value="split">split</option><option value="online">online</option></select>
+      <button class="car-pick" data-go="cars"><i id="swatch"></i><span><b id="car-name"></b><small id="car-info"></small></span><em>החלף</em></button>
       <label data-mode="split">מכונית שחקן 2<select id="set-car2"></select></label>
+      <label>מסלול<select id="set-track"></select></label>
       <label data-mode="race split online">הקפות<select id="set-laps"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
       <label data-mode="race split">יריבים<select id="set-opponents"><option value="0">ללא</option><option value="3">3</option><option value="7">7</option><option value="11">11</option></select></label>
       <label data-mode="race split">רמת קושי<select id="set-difficulty"><option value="easy">קל</option><option value="medium">בינוני</option><option value="hard">קשה</option></select></label>
       <label>מזג אוויר<select id="set-weather"><option value="clear">בהיר</option><option value="sunset">שקיעה</option><option value="fog">ערפל</option><option value="rain">גשם</option></select></label>
-      <label>איכות גרפיקה<select id="set-quality"><option value="low">נמוכה (מהירה)</option><option value="medium">בינונית</option><option value="high">גבוהה</option></select></label>
       <div id="room" data-mode="online">
         <label>הכינוי שלך<input id="room-name" maxlength="14" autocomplete="off"></label>
         <div id="room-join">
@@ -91,18 +108,28 @@
         </div>
         <p class="sub" id="room-status"></p>
       </div>
-      <button id="play" class="primary">התחל</button>
-      <button id="restart" class="secondary" data-mode="time race split">התחל מחדש</button>
-      <details><summary>הגדרות נהיגה</summary>
+      <button id="play" class="big-button play" data-mode="race time split">התחל מרוץ</button>
+    </section>
+
+    <section data-screen="cars" class="screen panel-screen" hidden>
+      <h2>מכוניות</h2>
+      <select id="set-car" hidden></select>
+      <div id="garage"></div>
+    </section>
+
+    <section data-screen="settings" class="screen panel-screen" hidden>
+      <h2>SETTINGS</h2>
+      <h3>גרפיקה וקול</h3>
+      <label>איכות גרפיקה<select id="set-quality"><option value="low">נמוכה (מהירה)</option><option value="medium">בינונית</option><option value="high">גבוהה</option></select></label>
+      <label>עוצמת קול<input type="range" id="set-volume" min="0" max="1" step="0.05"></label>
+      <h3>נהיגה</h3>
       <label>תיבת הילוכים<select id="set-automatic"><option value="1">אוטומטית</option><option value="0">ידנית</option></select></label>
       <label>ABS<select id="set-abs"><option value="0">כבוי</option><option value="1">נמוך</option><option value="2">בינוני</option><option value="3">גבוה</option></select></label>
       <label>בקרת אחיזה<select id="set-tc"><option value="0">כבוי</option><option value="1">נמוך</option><option value="2">בינוני</option><option value="3">גבוה</option></select></label>
       <label>עזרת היגוי<select id="set-steerHelp"><option value="1">פעילה</option><option value="0">כבויה</option></select></label>
+      <label>מצלמה<select id="set-camera"><option value="chase">מרדף</option><option value="far">מרדף רחוק</option><option value="bumper">פגוש קדמי</option><option value="hood">מכסה מנוע</option><option value="cockpit">קוקפיט</option><option value="tv">טלוויזיה</option></select></label>
       <label>היגוי בעכבר<select id="set-mouse"><option value="0">כבוי</option><option value="1">פעיל</option></select></label>
       <label class="touch-only">היגוי בהטיית הטלפון<select id="set-tilt"><option value="0">כבוי</option><option value="1">פעיל</option></select></label>
-      <label>מצלמה<select id="set-camera"><option value="chase">מרדף</option><option value="far">מרדף רחוק</option><option value="bumper">פגוש קדמי</option><option value="hood">מכסה מנוע</option><option value="cockpit">קוקפיט</option><option value="tv">טלוויזיה</option></select></label>
-      <label>עוצמת קול<input type="range" id="set-volume" min="0" max="1" step="0.05"></label>
-      </details>
       <details id="phone-section"><summary>טלפון כשלט</summary><div id="phone-info" class="help">מתחבר…</div></details>
       <details><summary>מקשים</summary><div class="help">
         <b>מקלדת:</b> חצים / WASD · רווח בלם יד · E ו-Q הילוכים · C מצלמה · B מבט לאחור · R חזרה למסלול · Backspace התחלה מחדש · M אוטומט/ידני · F2 כוונון · Esc תפריט<br>
@@ -110,8 +137,15 @@
         <b>עכבר:</b> תזוזה לצדדים מטה את ההגה · שמאלי גז · ימני בלם · גלגלת הילוכים<br>
         <b>שלט PlayStation:</b> R2 גז · L2 בלם · R1/L1 הילוכים · △ מצלמה · R3 מבט לאחור · Options תפריט
       </div></details>
-      <div class="help">נתוני מסלולים © תורמי OpenStreetMap (ODbL)</div>
-    </div>
+    </section>
+
+    <section data-screen="pause" class="screen" hidden>
+      <h2>הפסקה</h2>
+      <button id="resume" class="big-button play">המשך</button>
+      <button id="restart" class="big-button">התחל מחדש</button>
+      <button class="big-button" data-go="settings">SETTINGS</button>
+      <button id="quit" class="big-button">למסך הבית</button>
+    </section>
   </div>
 </body>
 </html>
