@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>GT3 Racing</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/main-ZGLhQAUy.js"></script>
+  <script type="module" crossorigin src="./assets/main-CByRCyQF.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-Blds6urd.css">
+  <link rel="stylesheet" crossorigin href="./assets/main--nzW63Hu.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -63,18 +63,36 @@
   <div id="menu" class="overlay">
     <div class="card">
       <h1>GT3</h1>
-      <label>מצב משחק<select id="set-mode"><option value="race">מרוץ מול המחשב</option><option value="time">מדידת זמנים (עם רוח רפאים)</option><option value="split">מסך מפוצל, שני שחקנים</option></select></label>
+      <label>מצב משחק<select id="set-mode"><option value="race">מרוץ מול המחשב</option><option value="time">מדידת זמנים (עם רוח רפאים)</option><option value="split">מסך מפוצל, שני שחקנים</option><option value="online">אונליין (חדר עם קוד, עד 16)</option></select></label>
       <label>מסלול<select id="set-track"></select></label>
       <label><span><i id="swatch"></i>מכונית</span><select id="set-car"></select></label>
       <p class="sub" id="car-info"></p>
       <label data-mode="split">מכונית שחקן 2<select id="set-car2"></select></label>
-      <label data-mode="race split">הקפות<select id="set-laps"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
+      <label data-mode="race split online">הקפות<select id="set-laps"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
       <label data-mode="race split">יריבים<select id="set-opponents"><option value="0">ללא</option><option value="3">3</option><option value="7">7</option><option value="11">11</option></select></label>
       <label data-mode="race split">רמת קושי<select id="set-difficulty"><option value="easy">קל</option><option value="medium">בינוני</option><option value="hard">קשה</option></select></label>
       <label>מזג אוויר<select id="set-weather"><option value="clear">בהיר</option><option value="sunset">שקיעה</option><option value="fog">ערפל</option><option value="rain">גשם</option></select></label>
       <label>איכות גרפיקה<select id="set-quality"><option value="low">נמוכה (מהירה)</option><option value="medium">בינונית</option><option value="high">גבוהה</option></select></label>
+      <div id="room" data-mode="online">
+        <label>הכינוי שלך<input id="room-name" maxlength="14" autocomplete="off"></label>
+        <div id="room-join">
+          <button id="room-create" class="primary">צור חדר</button>
+          <label>קוד חדר<input id="room-code" maxlength="5" autocomplete="off" dir="ltr"></label>
+          <button id="room-enter" class="secondary">הצטרף</button>
+        </div>
+        <div id="room-lobby" hidden>
+          <div class="code" id="room-shown" dir="ltr"></div>
+          <label>קישור להזמנה<input id="room-link" readonly dir="ltr"></label>
+          <p class="sub">שחקנים בחדר: <span id="room-count"></span></p>
+          <div id="room-list" class="help"></div>
+          <p class="sub" id="room-setup"></p>
+          <button id="room-start" class="primary">התחל מרוץ לכולם</button>
+          <button id="room-leave" class="secondary">עזוב את החדר</button>
+        </div>
+        <p class="sub" id="room-status"></p>
+      </div>
       <button id="play" class="primary">התחל</button>
-      <button id="restart" class="secondary">התחל מחדש</button>
+      <button id="restart" class="secondary" data-mode="time race split">התחל מחדש</button>
       <details><summary>הגדרות נהיגה</summary>
       <label>תיבת הילוכים<select id="set-automatic"><option value="1">אוטומטית</option><option value="0">ידנית</option></select></label>
       <label>ABS<select id="set-abs"><option value="0">כבוי</option><option value="1">נמוך</option><option value="2">בינוני</option><option value="3">גבוה</option></select></label>
